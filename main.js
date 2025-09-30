@@ -5,6 +5,7 @@ const form = document.querySelector('section form');
 const amount = document.querySelector('#amount');
 const expense = document.querySelector('#expense');
 const category = document.querySelector('#category');
+const list = document.querySelector('aside ul');
 
 // functions
 const formatCurrencyBRL = (amount) => {
@@ -14,8 +15,54 @@ const formatCurrencyBRL = (amount) => {
   });
 };
 
-// Listeners
+const expenseAdd = (newExpense) => {
+  try {
+    // create list element
+    const expenseItem = document.createElement('li');
+    expenseItem.classList.add('expense');
 
+    // create expense icon
+    const expenseIcon = document.createElement('img');
+    expenseIcon.setAttribute('src', `./img/${newExpense.category_id}.svg`);
+    expenseIcon.setAttribute('alt', `Ícone de tipo da despesa`);
+
+    // create expense name and category
+    const expenseInfo = document.createElement('div');
+    expenseInfo.classList.add('expense-info');
+
+    const expenseName = document.createElement('strong');
+    const expenseCategory = document.createElement('span');
+    expenseName.textContent = newExpense.expense;
+    expenseCategory.textContent = newExpense.category_name;
+    expenseInfo.append(expenseName, expenseCategory);
+
+    // create expense amount
+    const expenseAmount = document.createElement('span');
+    expenseAmount.classList.add('expense-amount');
+    expenseAmount.innerHTML = `
+      <small>R$</small>
+      ${newExpense.amount.replace('R$', '')}
+    `;
+
+    // create remove img
+    const expenseRemove = document.createElement('img');
+    expenseRemove.classList.add('remove-icon');
+    expenseRemove.setAttribute('src', './img/remove.svg');
+    expenseRemove.setAttribute('alt', 'remover');
+
+    // create final element
+    expenseItem.append(expenseIcon, expenseInfo, expenseAmount, expenseRemove);
+
+    // add element to list
+    list.append(expenseItem);
+
+    console.log(expenseItem);
+  } catch (err) {
+    console.log('Não foi possível atualizar a lista de despesas ->', err);
+  }
+};
+
+// Listeners
 // Format amount
 amount.addEventListener('input', function (e) {
   e.preventDefault();
@@ -40,5 +87,5 @@ form.addEventListener('submit', (e) => {
     created_at: new Date(),
   };
 
-  console.log(newExpense);
+  expenseAdd(newExpense);
 });
