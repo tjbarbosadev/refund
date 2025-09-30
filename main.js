@@ -7,6 +7,7 @@ const expense = document.querySelector('#expense');
 const category = document.querySelector('#category');
 const list = document.querySelector('aside ul');
 const expensesLength = document.querySelector('aside header p span');
+const expensesTotal = document.querySelector('aside header h2');
 
 // functions
 const formatCurrencyBRL = (amount) => {
@@ -23,7 +24,28 @@ const updateTotals = () => {
       items.length > 1 ? 'despesas' : 'despesa'
     }`;
 
-    console.log(items);
+    let total = 0;
+
+    for (let i = 0; i < items.length; i++) {
+      const itemAmount = items[i].querySelector('.expense-amount');
+
+      let value = itemAmount.textContent.replace(/[^\d]/g, '');
+      value = value / 100;
+
+      if (isNaN(value))
+        throw new Error('Não é possível somar o valor informado (NaN)');
+
+      total += value;
+
+      console.log(formatCurrencyBRL(value));
+    }
+
+    const symbolBRL = document.createElement('small');
+    symbolBRL.textContent = 'R$';
+    total = formatCurrencyBRL(total).replace('R$', '');
+
+    expensesTotal.innerHTML = '';
+    expensesTotal.append(symbolBRL, total);
   } catch (err) {
     console.log('Não foi possível atualizar os totais -> ', err);
   }
