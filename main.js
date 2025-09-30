@@ -6,6 +6,7 @@ const amount = document.querySelector('#amount');
 const expense = document.querySelector('#expense');
 const category = document.querySelector('#category');
 const list = document.querySelector('aside ul');
+const expensesLength = document.querySelector('aside header p span');
 
 // functions
 const formatCurrencyBRL = (amount) => {
@@ -13,6 +14,19 @@ const formatCurrencyBRL = (amount) => {
     style: 'currency',
     currency: 'BRL',
   });
+};
+
+const updateTotals = () => {
+  try {
+    const items = list.children;
+    expensesLength.textContent = `${items.length} ${
+      items.length > 1 ? 'despesas' : 'despesa'
+    }`;
+
+    console.log(items);
+  } catch (err) {
+    console.log('Não foi possível atualizar os totais -> ', err);
+  }
 };
 
 const expenseAdd = (newExpense) => {
@@ -56,7 +70,7 @@ const expenseAdd = (newExpense) => {
     // add element to list
     list.append(expenseItem);
 
-    console.log(expenseItem);
+    updateTotals();
   } catch (err) {
     console.log('Não foi possível atualizar a lista de despesas ->', err);
   }
