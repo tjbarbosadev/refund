@@ -17,6 +17,7 @@ const formatCurrencyBRL = (amount) => {
   });
 };
 
+// update expenses length and total cost
 const updateTotals = () => {
   try {
     const items = list.children;
@@ -51,6 +52,13 @@ const updateTotals = () => {
   }
 };
 
+const clearForm = () => {
+  amount.value = '';
+  expense.value = '';
+  category.value = '';
+};
+
+// add expense
 const expenseAdd = (newExpense) => {
   try {
     // create list element
@@ -93,6 +101,7 @@ const expenseAdd = (newExpense) => {
     list.append(expenseItem);
 
     updateTotals();
+    clearForm();
   } catch (err) {
     console.log('Não foi possível atualizar a lista de despesas ->', err);
   }
