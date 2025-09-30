@@ -125,3 +125,13 @@ form.addEventListener('submit', (e) => {
 
   expenseAdd(newExpense);
 });
+
+// remove item
+list.addEventListener('click', (e) => {
+  if (e.target.classList.contains('remove-icon')) {
+    // get li parent and remove
+    const item = e.target.closest('.expense');
+    item.remove();
+    updateTotals();
+  }
+});
