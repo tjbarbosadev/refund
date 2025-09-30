@@ -37,8 +37,6 @@ const updateTotals = () => {
         throw new Error('Não é possível somar o valor informado (NaN)');
 
       total += value;
-
-      console.log(formatCurrencyBRL(value));
     }
 
     const symbolBRL = document.createElement('small');
@@ -56,6 +54,8 @@ const clearForm = () => {
   amount.value = '';
   expense.value = '';
   category.value = '';
+
+  expense.focus();
 };
 
 // add expense
